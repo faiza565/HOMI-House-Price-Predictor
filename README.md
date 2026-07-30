@@ -19,7 +19,8 @@ Buying or selling a house involves many factors such as location, area size, pro
 Try the deployed application here:
 
 🔗 **HOMI House Price Predictor:**  
-YOUR_STREAMLIT_DEPLOYMENT_LINK
+http://localhost:8501/
+
 
 ---
 
