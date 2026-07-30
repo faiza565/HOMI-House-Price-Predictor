@@ -1,0 +1,329 @@
+Current feature table after our discussion
+
+Definitely keep:
+location
+property_type
+purpose
+bedrooms
+baths
+latitude
+longitude
+Area Size/area_marla
+
+Test later:
+city
+province_name
+date_added
+Area Category
+agency
+agent
+
+Remove:
+property_id
+page_url
+location_id
+Area Type
+raw area
+
+Now our roadmap becomes:
+Phase 1 ✅ Dataset Understanding (Completed)
+
+You just finished this.
+
+Phase 2 🔍 Exploratory Data Analysis (Next)
+
+The goal is not to make plots for the sake of plotting.
+
+The goal is to answer questions like:
+
+Is the price distribution normal or highly skewed?
+Are there outliers?
+Which features are strongly related to price?
+Are bedrooms and bathrooms correlated?
+Which cities have the most expensive properties?
+Does area really increase price?
+How does property type affect price?
+
+Every plot should answer a question.
+
+My EDA order (the one I use in real projects)
+Step 1: Analyze the target variable (price) ⭐⭐⭐
+
+This is always first because price is what we're trying to predict.
+
+We'll check:
+
+describe()
+histogram
+boxplot
+skewness
+Step 2: Numerical features
+Area Size
+Bedrooms
+Baths
+Latitude
+Longitude
+
+Questions:
+
+Distribution?
+Outliers?
+Relationship with price?
+Step 3: Categorical features
+Property Type
+Purpose
+City
+Location
+
+Questions:
+
+Average price by category
+Count of each category
+Which categories dominate?
+Step 4: Correlation
+
+We'll see how numerical variables relate to each other.
+
+Absolutely. And from this point onward, let's work like we're on the same ML team. I'm going to guide you as I would guide a junior ML engineer building their **first serious regression project**.
+
+One thing first: **don't think EDA means "making lots of graphs."**
+
+A professional definition is:
+
+> **EDA (Exploratory Data Analysis) is the process of understanding the data well enough to make good preprocessing and modeling decisions.**
+
+Every plot should answer a question.
+
+---
+
+# Our roadmap
+
+```
+1. Dataset Understanding          ✅ Done
+2. Data Cleaning                  ✅ Mostly done
+3. EDA                            ⬅️ We start here
+4. Feature Engineering
+5. Preprocessing
+6. Model Building
+7. Model Improvement
+```
+
+---
+
+# EDA is divided into 3 parts
+
+## Part 1 — Target Variable Analysis ⭐⭐⭐⭐⭐
+
+Question:
+
+> **What does the thing I'm predicting look like?**
+
+In your project:
+
+```
+Target = price
+```
+
+Before touching any feature, we study the target.
+
+Why?
+
+Because if `price` is highly skewed or has extreme outliers, that changes how we preprocess and model.
+
+We'll answer questions like:
+
+* What's the minimum price?
+* What's the maximum?
+* What's the average?
+* Is the distribution normal?
+* Are there luxury-property outliers?
+
+This is **always** my first EDA step for regression.
+
+---
+
+## Part 2 — Individual Feature Analysis (Univariate EDA)
+
+Question:
+
+> **How does each column behave on its own?**
+
+For example:
+
+### Numerical
+
+* Bedrooms
+* Baths
+* Area Size
+* Latitude
+* Longitude
+
+Questions:
+
+* Are there outliers?
+* Is the distribution reasonable?
+* Are there impossible values?
+
+Example:
+
+If you discover:
+
+```
+Bedrooms = 100
+```
+
+you immediately know something is wrong.
+
+---
+
+### Categorical
+
+* Property Type
+* Purpose
+* City
+* Location
+
+Questions:
+
+* Which categories dominate?
+* Are there very rare categories?
+* Are there spelling inconsistencies?
+
+---
+
+## Part 3 — Relationship Analysis (Bivariate EDA)
+
+Now we ask:
+
+> **How does each feature affect price?**
+
+Examples:
+
+```
+Area vs Price
+```
+
+Does price increase with area?
+
+---
+
+```
+Bedrooms vs Price
+```
+
+Do more bedrooms usually mean higher prices?
+
+---
+
+```
+Property Type vs Price
+```
+
+Are houses generally more expensive than flats?
+
+---
+
+```
+Location vs Price
+```
+
+Which locations have the highest prices?
+
+This is where we begin understanding what actually drives the target.
+
+---
+
+# The order I follow in real projects
+
+## Step 1
+
+Study the target (`price`).
+
+Only after understanding the target do I move to the features.
+
+---
+
+## Step 2
+
+Study numerical features.
+
+---
+
+## Step 3
+
+Study categorical features.
+
+---
+
+## Step 4
+
+Study relationships.
+
+---
+
+# What we are doing tomorrow (figuratively 😄)
+
+Our first EDA session is **only about `price`**.
+
+We are not touching any other column yet.
+
+We'll answer:
+
+1. How is price distributed?
+2. Is it skewed?
+3. Are there outliers?
+4. Will we need a log transformation later?
+
+---
+
+# What you should run first
+
+Run these in order:
+
+```python
+df_ml["price"].describe()
+```
+
+This gives us the statistical summary.
+
+Then:
+
+```python
+df_ml["price"].skew()
+```
+
+This tells us whether the distribution is symmetric or skewed.
+
+After that:
+
+```python
+import matplotlib.pyplot as plt
+
+plt.hist(df_ml["price"], bins=50)
+plt.title("Price Distribution")
+plt.xlabel("Price")
+plt.ylabel("Count")
+plt.show()
+```
+
+Finally:
+
+```python
+plt.boxplot(df_ml["price"])
+plt.title("Price Boxplot")
+plt.show()
+```
+
+---
+
+## One promise
+
+From this point onward, **I won't tell you "make this plot" without explaining why.**
+
+For every plot, I'll answer three questions:
+
+1. **Why are we making this plot?**
+2. **What should you look for?**
+3. **What decision will we make based on it?**
+
+That is how a senior ML engineer approaches EDA, and that's how I'll guide you through the rest of this house price predictor.
